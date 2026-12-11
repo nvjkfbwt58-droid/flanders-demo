@@ -1,5 +1,5 @@
 import * as T from './assets/three.module.js';
-import {EnvironmentMaterials,trailTextures} from './environment-materials.js?v=web-fast2';
+import {EnvironmentMaterials,trailTextures} from './environment-materials.js?v=web-fast3';
 import {createNightSky} from './night-sky.js?v=style-20261124';
 import {createRealmMarks} from './realm-marks.js?v=style-20261124';
 

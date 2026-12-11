@@ -2,6 +2,33 @@ import * as T from './assets/three.module.js';
 
 const loadedImages=new Map(),inFlight=new Map();
 const oldSurfaces={stone:'stone',slate:'roof'};
+
+const optimizedTextures=new Set([
+  'environment/bark-color.jpg',
+  'environment/brick-color.jpg',
+  'environment/brick-rough.jpg',
+  'environment/leaf-alpha.jpg',
+  'environment/leaf-color.jpg',
+  'environment/leaf-normal.jpg',
+  'environment/lime-color.jpg',
+  'environment/lime-normal.jpg',
+  'environment/pine-alpha.jpg',
+  'environment/pine-color.jpg',
+  'environment/terracotta-color.jpg',
+  'environment/timber-color.jpg',
+  'environment/timber-normal.jpg',
+  'ground-diff.jpg',
+  'ground-rough.jpg',
+  'realm-style/ivan-ground-painted.jpg',
+  'realm-style/ivan-painted-night.jpg',
+  'stone-diff.jpg',
+]);
+
+export function surfaceAssetURL(file){
+  const path=optimizedTextures.has(file)?'optimized/'+file.replace(/\.jpg$/,'.webp'):file;
+  return new URL('assets/'+path+'?v=web-fast-surfaces',import.meta.url);
+}
+
 export const needsRoughness=name=>name!=='slate';
 function surfaceFiles(name,useRoughness=needsRoughness(name)){
   const base=oldSurfaces[name],prefix=base?'':'environment/';
@@ -36,7 +63,7 @@ function loadImage(file){
     const timer=setTimeout(()=>finish(false),40000);
     image.onload=()=>finish(true);
     image.onerror=()=>finish(false);
-    image.src=new URL('assets/'+file+'?v=world-ready-20261127',import.meta.url).href;
+    image.src=surfaceAssetURL(file).href;
   }).finally(()=>inFlight.delete(file));
   inFlight.set(file,promise);
   return promise;

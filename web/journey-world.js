@@ -1,7 +1,7 @@
 import * as T from './assets/three.module.js';
 import {World as Navigation} from './world.js';
 import {CharacterActor} from './character-actor.js?v=web-fast2';
-import {RealmArt,REALM_THEMES} from './realm-art.js?v=web-fast2';
+import {RealmArt,REALM_THEMES} from './realm-art.js?v=web-fast3';
 import {createHouse} from './environment-architecture.js?v=night-20261124b';
 import {queueTree,updateVegetation} from './environment-vegetation.js?v=mobile-performance';
 import {mergeGeometries} from './assets/addons/utils/BufferGeometryUtils.js';
@@ -17,7 +17,7 @@ import {buildRealm} from './realm-layout.js?v=mobile-performance';
 import {NightRenderer} from './night-renderer.js?v=mobile-performance';
 import {NightLife} from './night-life.js?v=mobile-performance';
 import {renderBudget,nextRenderScale} from './render-budget.js?v=mobile-performance';
-import {preloadRealmTextures} from './environment-materials.js?v=web-fast2';
+import {preloadRealmTextures} from './environment-materials.js?v=web-fast3';
 import {InteractionPose,interactionStation} from './interaction-pose.js?v=worksites-order';
 import {TravelerLantern} from './traveler-lantern.js?v=interactions-20261201';
 import {makeCrossing,riverSurface,riverCenter,riverbedAt} from './river-crossing.js';

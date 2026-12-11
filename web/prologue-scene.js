@@ -1,5 +1,5 @@
 import * as T from './assets/three.module.js';
-import {worldUV} from './environment-materials.js?v=world-ready-20261127';
+import {worldUV,surfaceAssetURL} from './environment-materials.js?v=web-fast3';
 import {buildReadingShelf,buildDeskObjects,buildBottleShelf,buildGlovedGrip,buildWallChart} from './prologue-props.js?v=closeup';
 import {buildRainyLane} from './prologue-street.js?v=closeup';
 import {createLanternGlow} from './lantern-glow.js';
@@ -90,7 +90,7 @@ export class PrologueScene {
 
   texture(name,srgb=false) {
     if(this.textures.has(name))return this.textures.get(name);
-    const url=new URL('assets/'+name,import.meta.url).href;
+    const url=surfaceAssetURL(name).href;
     let texture;
     if(name.startsWith('intro/materials/')){
       this.materialLoads.push(new Promise(resolve=>{texture=this.loader.load(url,resolve,undefined,resolve);}));

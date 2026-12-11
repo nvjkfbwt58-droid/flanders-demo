@@ -30,7 +30,7 @@ export class StartupSequence{
  }
  async prepareScene(epoch){
   try{
-   const {PrologueScene}=await import('./prologue-scene.js?v=mobile-performance');
+   const {PrologueScene}=await import('./prologue-scene.js?v=web-fast3');
    if(epoch!==this.epoch||!this.active||this.leaving||this.skipped)return;
    this.scene=new PrologueScene(this.stageHost);
    this.scene.draw(this.flow.frame,0,this.reduced);
