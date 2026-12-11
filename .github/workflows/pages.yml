@@ -1,0 +1,28 @@
+name: Publish Flanders demo
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract the web game from the signed demo
+        run: |
+          curl --fail --location --retry 3 'https://github.com/nvjkfbwt58-droid/flanders-demo/releases/download/demo-2026-12-10/Flanders-Android.apk' --output game.apk
+          echo '49323adcb1e22012cb777d3c5624f357e07a59729016c575e36800541987fed8  game.apk' | sha256sum --check
+          unzip -q game.apk 'assets/game/*'
+          cp -a web/. assets/game/
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: assets/game
+      - name: Deploy demo
+        id: deploy
+        uses: actions/deploy-pages@v4

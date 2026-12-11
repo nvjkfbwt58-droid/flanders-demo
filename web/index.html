@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#101e1c"><meta name="description" content="Знакомые герои. Незнакомый мир. Игровое приключение по мотивам авторских этикеток Flanders.">
+  <title>FLANDERS — За пределами этикетки</title>
+  <link rel="stylesheet" href="retrowave.css?v=world-ready-20261127b"><link rel="icon" href="assets/monk.webp"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="journey.css"><link rel="stylesheet" href="hud.css?v=music-20261124"><link rel="stylesheet" href="audio.css?v=music-20261124"><link rel="stylesheet" href="rewards.css?v=rewards-20261126"><link rel="stylesheet" href="startup.css?v=keeper-threshold">
+  <link rel="manifest" href="flanders.webmanifest">
+  <link rel="apple-touch-icon" href="icon-180.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Flanders">
+  <link rel="stylesheet" href="iphone.css">
+  <script>if (/iPhone|iPod|iPad/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) document.documentElement.classList.add('iphone');</script>
+</head>
+<body>
+  <svg class="ui-symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+    <symbol id="ui-map" viewBox="0 0 24 24"><path d="m3 5 6-2 6 2 6-2v16l-6 2-6-2-6 2Z M9 3v16M15 5v16"/></symbol>
+    <symbol id="ui-journal" viewBox="0 0 24 24"><path d="M5 3h14v18H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2ZM7 3v18M11 8h5M11 12h5M11 16h3"/></symbol>
+    <symbol id="ui-passport" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="3"/><circle cx="12" cy="10" r="3"/><path d="M9 17h6M12 7c2 2 2 4 0 6-2-2-2-4 0-6Z"/></symbol>
+    <symbol id="ui-music" viewBox="0 0 24 24"><path d="M9 18V5l11-2v13M9 9l11-2"/><ellipse cx="6" cy="18" rx="3" ry="2.5"/><ellipse cx="17" cy="16" rx="3" ry="2.5"/></symbol>
+    <symbol id="ui-muted" viewBox="0 0 24 24"><path d="M9 18V5l11-2v10M9 9l11-2M3 3l18 18"/><ellipse cx="6" cy="18" rx="3" ry="2.5"/></symbol>
+    <symbol id="ui-seal" viewBox="0 0 24 24"><path d="m12 2 2.8 7.2L22 12l-7.2 2.8L12 22l-2.8-7.2L2 12l7.2-2.8Z"/></symbol>
+    <symbol id="ui-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="ui-eye-off" viewBox="0 0 24 24"><path d="m3 3 18 18M10 5.2c.6-.1 1.3-.2 2-.2 6.5 0 10 7 10 7a20 20 0 0 1-3 3.8M6 6.3A20 20 0 0 0 2 12s3.5 7 10 7c2 0 3.6-.6 5-1.4M10 10a3 3 0 0 0 4 4"/></symbol>
+  </defs></svg>
+  <section id="startup" class="startup" tabindex="-1" data-stage="brand" aria-label="Начало путешествия Flanders" aria-busy="true">
+    <div class="intro-stage" aria-hidden="true"></div>
+    <div class="intro-shade" aria-hidden="true"></div>
+    <div class="intro-brand" aria-hidden="true"><div class="intro-brand-seal"><img src="assets/monk.webp" alt=""></div><span>FLANDERS</span><small>Истории оживают</small></div>
+    <article class="keeper-letter" tabindex="-1" aria-label="Письмо Хранителя" hidden>
+      <p>Я Хранитель этой лавки. Каждую ночь я обходил четыре мира и зажигал путевые огни. Пока они горели, дорога вела обратно сюда.</p>
+      <p>Сегодня огни начали гаснуть. Я пошёл выяснить почему и оставил тебе фонарь. Если к утру меня здесь нет, найди Ивана Гога. Он видел, куда я ушёл.</p>
+      <footer><img src="assets/monk.webp" alt="">Хранитель</footer>
+    </article>
+    <div class="intro-title" aria-hidden="true"><span>За пределами</span><span>этикетки</span></div>
+    <p class="intro-caption" id="intro-caption" aria-live="polite"></p>
+    <button class="intro-action" id="intro-action" hidden></button>
+    <div class="intro-toolbar"><button id="intro-sound" aria-label="Включить звук" aria-pressed="false"><svg class="ui-icon" aria-hidden="true"><use href="#ui-muted"/></svg><span>Без звука</span></button><div><button id="intro-pause" aria-pressed="false" title="Пауза · пробел">Пауза</button><button id="intro-skip">Пропустить <kbd>Esc</kbd></button></div></div>
+    <div class="intro-loading"><div class="intro-load-line" role="progressbar" aria-label="Подготовка мира" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div><span id="intro-load-label" role="status" aria-live="polite">Открываем письмо</span><button id="intro-retry">Попробовать снова</button></div><span class="intro-age">18+</span>
+  </section>
+  <section id="game" class="game hidden" aria-label="Игровой мир Flanders">
+    <div id="world"></div><div class="game-vignette" aria-hidden="true"></div>
+    <header class="game-header" data-hud-optional><button class="brand compact glass" data-action="home" aria-label="Меню игры" title="Меню игры"><img src="assets/monk.webp" alt=""><span>FLANDERS<small>ЗА ПРЕДЕЛАМИ ЭТИКЕТКИ</small></span></button><nav class="game-nav glass" aria-label="Меню путешественника"><button data-action="map" aria-label="Карта" aria-keyshortcuts="M"><svg class="ui-icon" aria-hidden="true"><use href="#ui-map"/></svg><span class="nav-label">Карта</span><kbd>M</kbd></button><button data-action="journal" aria-label="Задания" aria-keyshortcuts="J"><svg class="ui-icon" aria-hidden="true"><use href="#ui-journal"/></svg><span class="nav-label">Задания</span><kbd>J</kbd></button><button data-action="passport" aria-label="Паспорт"><svg class="ui-icon" aria-hidden="true"><use href="#ui-passport"/></svg><span class="nav-label">Паспорт</span></button><button id="sound-button" class="audio-menu-button" data-action="audio-settings" aria-label="Настройки звука" aria-haspopup="dialog" aria-keyshortcuts="N"><svg class="ui-icon" aria-hidden="true"><use href="#ui-muted"/></svg><span class="nav-label">Звук</span><kbd>N</kbd></button></nav><div class="game-header-right"><button class="reward-button glass" data-action="reward" aria-label="Мои купоны"><svg class="ui-icon" aria-hidden="true"><use href="#ui-seal"/></svg><span id="seals-counter">0 / 4</span><small>КУПОНЫ</small></button></div></header>
+    <div class="location-heading" data-hud-optional><span class="eyebrow" id="location-category">ГЛАВА I · ЖИВОПИСЬ</span><h2 id="location-name">Поля неспящего солнца</h2></div>
+    <aside class="quest-tracker glass" id="quest-tracker" data-hud-optional></aside>
+    <div class="world-marker hidden" id="world-marker" data-hud-optional></div>
+    <div class="world-toast glass hidden" id="world-toast" role="status" aria-live="polite" data-hud-optional></div>
+    <div class="interact-wrap" data-hud-optional><div id="interaction-hint"></div><button id="interact-button" class="interact glass hidden"><kbd>E</kbd><span>Поговорить</span></button></div>
+    <footer class="game-footer"><div class="map-dock"><button class="journey-minimap glass" data-action="map" aria-label="Открыть карту мира"><canvas id="mini-map-canvas"></canvas><span>Карта <kbd>M</kbd></span></button><button id="hud-toggle" class="hud-toggle glass" aria-label="Оставить только карту · H" aria-keyshortcuts="H" aria-pressed="false" title="Оставить только карту · H"><svg class="ui-icon" aria-hidden="true"><use href="#ui-eye-off"/></svg><span class="hud-toggle-label">Только карта <kbd>H</kbd></span></button></div><div class="control-help glass" data-hud-optional><span><kbd>WASD</kbd> Идти</span><span><kbd>Shift</kbd> Бег</span><span><kbd>Space</kbd> Прыжок</span><span><kbd>E</kbd> Действие</span><span><kbd>H</kbd> Интерфейс</span></div><button class="journal-link glass" data-action="journal" data-hud-optional><svg class="ui-icon" aria-hidden="true"><use href="#ui-journal"/></svg>Моя история</button></footer>
+    <button class="mobile-jump glass" data-action="jump" aria-label="Прыжок" data-hud-optional>↥</button><div class="mobile-controls" aria-label="Управление движением" data-hud-optional><button class="glass" data-move="up" aria-label="Вперёд">↑</button><div><button class="glass" data-move="left" aria-label="Влево">←</button><button class="glass" data-move="down" aria-label="Назад">↓</button><button class="glass" data-move="right" aria-label="Вправо">→</button></div></div>
+    <div id="dialogue-overlay" class="dialogue-overlay hidden" aria-label="Разговор"><div class="cinema-bar top"></div><div class="cinema-bar bottom"></div><button class="dialogue-leave" data-action="dialogue-end">Закончить разговор · Esc</button><div class="cinema-dialogue"><div class="cinema-speaker" id="dialogue-speaker"></div><p id="dialogue-text"></p><div class="cinema-controls"><button id="dialogue-next" data-action="dialogue-next">Ответить</button><span id="dialogue-counter"></span><kbd>E</kbd></div></div></div>
+    <div id="realm-transition" class="realm-transition"><small></small><h2></h2><p></p></div>
+    <section id="rift-ui" hidden aria-label="Нулевая частота">
+      <div class="rift-header">
+        <div class="rift-title"><i aria-hidden="true"></i><div><span>Сигнал за пределами карты</span><strong>Нулевая частота</strong></div></div>
+        <div class="rift-actions"><button id="rift-sound" data-action="rift-sound" aria-label="Звук полёта">Звук</button><button data-action="rift-exit">Вернуться <kbd>E</kbd></button></div>
+      </div>
+      <span id="rift-beacons" role="status" aria-live="polite">Кольца 0 / 6</span>
+      <p class="rift-help"><span><kbd>W/S</kbd> Скорость</span><span><kbd>A/D</kbd> Поворот</span><span><kbd>Space</kbd> Выше</span><span><kbd>C</kbd> Ниже</span></p>
+      <div class="rift-touch" aria-label="Управление полётом"><div>
+        <button data-rift-key="a" aria-label="Повернуть влево">←</button><button data-rift-key="d" aria-label="Повернуть вправо">→</button>
+        <button data-rift-key="w" aria-label="Ускориться">»</button><button data-rift-key="s" aria-label="Замедлиться">‹</button>
+      </div><div><button data-rift-key=" " aria-label="Лететь выше">↑</button><button data-rift-key="c" aria-label="Лететь ниже">↓</button></div></div>
+      <div class="rift-glitch" aria-hidden="true"><span>ПЕРЕСТРОЙКА ЧАСТОТЫ ▪ ▪ ▪</span></div>
+    </section>
+    <div class="loading-world" id="loading-world"><span class="loading-symbol">✧</span><p>История обретает форму</p><small>ОТКРЫВАЕМ ЗЕМЛИ FLANDERS</small></div>
+  </section>
+  <div class="overlay hidden" id="overlay"><div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"></div></div>
+  <div class="age-screen" id="age-screen"><div class="age-card"><img src="assets/monk.webp" alt="Flanders"><div class="eyebrow">FLANDERS · ADVENTURES</div><h2>Вход в мир Flanders</h2><p>Это приключение создано для совершеннолетних.<br>Вам уже исполнилось 18 лет?</p><button class="button primary" id="age-confirm">Мне есть 18</button><button class="text-button" id="age-decline">Пока нет</button><small>Демонстрационный прототип. Купон не действует в магазинах.<br>Чрезмерное употребление алкоголя вредит вашему здоровью.</small></div></div>
+  <noscript>Для игрового мира нужен JavaScript. Включите его в настройках браузера.</noscript>
+  <script type="importmap">{"imports":{"three":"./assets/three.module.js"}}</script>
+  <script type="module" src="app.js?v=worksites-order"></script>
+</body></html>
