@@ -8,7 +8,7 @@ import {mountMap} from './journey-map.js?v=mobile-performance';
 import {mountHUD} from './hud-controls.js?v=glass-20261124';
 import {GameAudio} from './game-audio.js?v=world-ready-20261127';
 import {MUSIC_TRACKS,MUSIC_CREDIT} from './audio-tracks.js?v=music-20261124';
-import {StartupSequence} from './startup.js?v=mobile-performance';
+import {StartupSequence} from './startup.js?v=web-fast2';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const hud=mountHUD($('#game'));
 const escape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -119,7 +119,7 @@ async function prepareWorld(){
  if(startupLoadFailed){location.reload();throw Error('Reloading world');}
  $('#game').classList.remove('hidden');$('#game').classList.add('boot-preparing');$('#game').inert=true;
  try{
-  if(!worldPromise)worldPromise=import('./journey-world.js?v=mobile-performance').then(async({World})=>{world=new World($('#world'),state,{loading:p=>startup.progress(p.done,p.total,p.label),heroName:id=>rBy(id).name,talk:startConversation,survey:workSurvey,lightWindow:kindle,mission:missionFinished,pickup,deliver,relic:relicFound,portal:portalEnter,camp:o=>{const key=state.active+':'+o.id;if(!state.journey.discoveries.includes(key)){state.journey.discoveries.push(key);persist();}},near:nearObject,marker,toast,rift:riftInterface,riftBeacon:(done,total)=>{$('#rift-beacons').textContent='Кольца '+done+' / '+total;if(done===total)tone(3);},transition:regionTransition,transitionProgress:message=>{$('#realm-transition p').textContent=message;},region:id=>{state.active=id;if(!startup.active)soundtrack.setRealm(id);persist();renderHUD();miniMap?.dispose();miniMap=mountMap($('#mini-map-canvas'),world,{mini:true});},position:changed=>{if(changed)persist();},hold:actionProgress,map:()=>{miniMap?.draw(true);if(modalType==='map')largeMap?.draw();}});world.setVisible(false);world.setPaused(true);await world.ready;return world;});
+  if(!worldPromise)worldPromise=import('./journey-world.js?v=web-fast2').then(async({World})=>{world=new World($('#world'),state,{loading:p=>startup.progress(p.done,p.total,p.label),heroName:id=>rBy(id).name,talk:startConversation,survey:workSurvey,lightWindow:kindle,mission:missionFinished,pickup,deliver,relic:relicFound,portal:portalEnter,camp:o=>{const key=state.active+':'+o.id;if(!state.journey.discoveries.includes(key)){state.journey.discoveries.push(key);persist();}},near:nearObject,marker,toast,rift:riftInterface,riftBeacon:(done,total)=>{$('#rift-beacons').textContent='Кольца '+done+' / '+total;if(done===total)tone(3);},transition:regionTransition,transitionProgress:message=>{$('#realm-transition p').textContent=message;},region:id=>{state.active=id;if(!startup.active)soundtrack.setRealm(id);persist();renderHUD();miniMap?.dispose();miniMap=mountMap($('#mini-map-canvas'),world,{mini:true});},position:changed=>{if(changed)persist();},hold:actionProgress,map:()=>{miniMap?.draw(true);if(modalType==='map')largeMap?.draw();}});world.setVisible(false);world.setPaused(true);await world.ready;return world;});
   const w=await worldPromise;
   if(w.realmId!==state.active)await w.enterRealm(state.active,false);
   w.setPaused(true);w.setVisible(false);w.resize();

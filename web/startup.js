@@ -31,7 +31,7 @@ export class StartupSequence{
  async prepareScene(epoch){
   try{
    const {PrologueScene}=await import('./prologue-scene.js?v=mobile-performance');
-   if(epoch!==this.epoch||!this.active||this.leaving)return;
+   if(epoch!==this.epoch||!this.active||this.leaving||this.skipped)return;
    this.scene=new PrologueScene(this.stageHost);
    this.scene.draw(this.flow.frame,0,this.reduced);
    let timer;
@@ -44,13 +44,13 @@ export class StartupSequence{
  }
  async prepare(){
   const epoch=this.epoch;this.flow.retry();this.root.classList.remove('intro-error');this.progress(0,4,'Открываем письмо');
-  let timer;try{const world=await Promise.race([this.cb.prepare(),new Promise((_,reject)=>{timer=setTimeout(()=>reject(new Error('Loading timed out')),26000);})]);if(epoch!==this.epoch)return;this.world=world;this.flow.markReady();this.progress(4,4,'Мир готов');this.root.setAttribute('aria-busy','false');this.maybeEnter();}
-  catch(error){if(epoch!==this.epoch)return;this.flow.fail(error);this.root.classList.add('intro-error');this.loader.textContent='Не удалось открыть мир';this.root.setAttribute('aria-busy','false');this.root.querySelector('#intro-retry').focus({preventScroll:true});}
+  let timer;try{const world=await Promise.race([this.cb.prepare(),new Promise((_,reject)=>{timer=setTimeout(()=>reject(new Error('Loading timed out')),65000);})]);if(epoch!==this.epoch)return;this.world=world;this.flow.markReady();this.progress(4,4,'Мир готов');this.root.setAttribute('aria-busy','false');this.maybeEnter();}
+  catch(error){if(epoch!==this.epoch)return;console.warn('Не удалось подготовить мир',error);this.flow.fail(error);this.root.classList.add('intro-error');this.loader.textContent='Не удалось открыть мир';this.root.setAttribute('aria-busy','false');this.root.querySelector('#intro-retry').focus({preventScroll:true});}
   finally{clearTimeout(timer);}
  }
  progress(done,total,label){if(!this.active||!this.flow)return;this.flow.milestone(done,total);this.root.style.setProperty('--load',this.flow.progress);this.bar.setAttribute('aria-valuenow',String(Math.round(this.flow.progress*100)));this.loader.textContent=label;}
  setSound(enabled){const b=this.root.querySelector('#intro-sound');b.setAttribute('aria-pressed',String(enabled));b.setAttribute('aria-label',enabled?'Выключить звук':'Включить звук');b.querySelector('use').setAttribute('href',enabled?'#ui-music':'#ui-muted');b.querySelector('span').textContent=enabled?'Звук включён':'Без звука';}
- skip(){if(!this.active||this.leaving)return;this.skipped=true;this.flow.skip();this.root.classList.remove('intro-paused');this.renderFrame();this.root.querySelector('#intro-skip').disabled=true;this.root.querySelector('#intro-skip').textContent='Входим в мир';this.maybeEnter();}
+ skip(){if(!this.active||this.leaving)return;this.skipped=true;this.scene?.dispose();this.scene=null;this.flow.skip();this.root.classList.remove('intro-paused');this.renderFrame();this.root.querySelector('#intro-skip').disabled=true;this.root.querySelector('#intro-skip').textContent='Входим в мир';this.maybeEnter();}
  advance(){
   if(!this.active||this.leaving||!this.flow.awaitingAction)return;
   if(this.flow.frame.id==='lantern')this.cb.lift?.();
