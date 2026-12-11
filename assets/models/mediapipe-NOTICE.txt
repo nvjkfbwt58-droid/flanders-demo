@@ -1,0 +1,6 @@
+The face surface in the Flanders Legends character models is adapted from
+MediaPipe's canonical_face_model.obj (Google LLC and the MediaPipe Authors).
+Source: https://github.com/google-ai-edge/mediapipe/blob/master/mediapipe/modules/face_geometry/data/canonical_face_model.obj
+License: Apache License, Version 2.0. See mediapipe-LICENSE.txt.
+Changes in this project include reshaping the mesh for individual characters,
+surface shading, sculptural details, costume attachments and rig integration.

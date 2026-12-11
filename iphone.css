@@ -1,0 +1,96 @@
+.iphone {
+  --phone-left: max(16px, env(safe-area-inset-left));
+  --phone-right: max(16px, env(safe-area-inset-right));
+  --phone-top: max(10px, env(safe-area-inset-top));
+  --phone-bottom: max(14px, env(safe-area-inset-bottom));
+}
+.iphone body { overscroll-behavior: none; -webkit-touch-callout: none; }
+.iphone button { -webkit-user-select: none; user-select: none; }
+.iphone #world canvas, .iphone #journey-map { touch-action: none; }
+.iphone kbd, .iphone .game kbd, .iphone .game .game-nav kbd,
+.iphone .game .journey-minimap kbd, .iphone .control-help, .iphone .game .journal-link,
+.iphone .game .mobile-controls, .iphone .game .location-heading,
+.iphone .game .quest-tracker, .iphone .game .hud-toggle, .iphone .game .map-help,
+.iphone .rift-help { display: none; }
+.iphone .game .game-header {
+  position: absolute; inset: var(--phone-top) var(--phone-right) auto var(--phone-left);
+  height: 44px;
+}
+.iphone .game .brand.compact { width: 44px; height: 44px; min-width: 44px; padding: 5px; }
+.iphone .game .brand.compact > span { display: none; }
+.iphone .game .brand.compact img { width: 32px; height: 32px; margin: 0; }
+.iphone .game .game-nav {
+  position: absolute; left: 50%; top: 0; height: 44px; padding: 1px 5px;
+  transform: translateX(-50%); gap: 2px;
+}
+.iphone .game .game-nav button { width: 44px; height: 42px; min-width: 44px; padding: 0; justify-content: center; }
+.iphone .game .game-nav .nav-label { display: none; }
+.iphone .game .reward-button { min-height: 44px; }
+.iphone .game .game-footer {
+  position: absolute; inset: calc(var(--phone-top) + 52px) var(--phone-right) auto auto;
+}
+.iphone .game .map-dock, .iphone .game .journey-minimap {
+  position: relative; inset: auto; width: clamp(72px, 23dvh, 105px); height: clamp(72px, 23dvh, 105px);
+}
+.iphone .game .journey-minimap > span { bottom: 4px; }
+.iphone .game .world-toast { top: calc(var(--phone-top) + 54px); max-width: 58vw; }
+.iphone .game .iphone-stick, .iphone .game .iphone-sprint, .iphone .game .mobile-jump {
+  position: absolute; z-index: 4; display: grid; place-items: center;
+  border-radius: 50%; touch-action: none;
+}
+.iphone .game .iphone-stick {
+  width: clamp(90px, 29dvh, 132px); aspect-ratio: 1;
+  left: var(--phone-left); bottom: var(--phone-bottom);
+  background: radial-gradient(circle, #1d2b37a0, #12212c5c);
+  backdrop-filter: none; -webkit-backdrop-filter: none;
+}
+.iphone .iphone-stick span {
+  width: 41%; aspect-ratio: 1; border-radius: 50%;
+  border: 1px solid #fff4dc70;
+  background: linear-gradient(140deg, #adc1ce83, #21313de0);
+  box-shadow: 0 3px 12px #01081180, inset 0 1px 0 #ffffff60;
+  transform: translate(var(--stick-x, 0), var(--stick-y, 0)); pointer-events: none;
+}
+.iphone .game .iphone-sprint, .iphone .game .mobile-jump {
+  width: 51px; height: 51px; bottom: var(--phone-bottom); top: auto; left: auto;
+}
+.iphone .game .mobile-jump { right: var(--phone-right); font-size: 26px; }
+.iphone .game .iphone-sprint { right: calc(var(--phone-right) + 63px); font-size: 13px; font-weight: 700; }
+.iphone .iphone-sprint[aria-pressed=true] { border-color: #e7c77f; background: #624f32e0; }
+.iphone .game .interact-wrap {
+  inset: auto var(--phone-right) calc(var(--phone-bottom) + 62px) auto;
+  transform: none; max-width: calc(60% - var(--phone-right)); align-items: flex-end; pointer-events: none;
+}
+.iphone .game .interact {
+  min-height: 47px; min-width: 0; font-size: 13px; text-align: left; touch-action: none; pointer-events: auto;
+}
+.iphone body.in-dialogue .iphone-stick, .iphone body.in-dialogue .iphone-sprint,
+.iphone .game.rift-open .iphone-stick, .iphone .game.rift-open .iphone-sprint,
+.iphone .game:has(.realm-transition.active) .iphone-stick,
+.iphone .game:has(.realm-transition.active) .iphone-sprint { visibility: hidden; }
+.iphone .dialogue-leave { top: var(--phone-top); right: var(--phone-right); min-height: 44px; }
+.iphone .cinema-dialogue {
+  width: min(660px, calc(100% - var(--phone-left) - var(--phone-right)));
+  bottom: var(--phone-bottom); padding: 14px 20px 10px;
+}
+.iphone .cinema-dialogue p { font-size: clamp(19px, 5.2dvh, 26px); }
+.iphone .cinema-controls { margin-top: 6px; }
+.iphone .cinema-controls button { min-height: 44px; }
+.iphone .overlay {
+  padding: var(--phone-top) var(--phone-right) var(--phone-bottom) var(--phone-left);
+}
+.iphone .overlay .modal {
+  max-height: calc(100dvh - var(--phone-top) - var(--phone-bottom));
+  overscroll-behavior: contain;
+}
+.iphone .rift-header { top: var(--phone-top); left: var(--phone-left); right: var(--phone-right); }
+.iphone .rift-touch { left: var(--phone-left); right: var(--phone-right); bottom: var(--phone-bottom); }
+.iphone .intro-toolbar { left: var(--phone-left); right: var(--phone-right); }
+.iphone .rift-touch { display: flex; }
+@media (max-height: 480px) {
+  .iphone .age-card { max-height: 96dvh; overflow-y: auto; padding: 11px 22px; }
+  .iphone .age-card img { width: 40px; height: 40px; }
+  .iphone .age-card h2 { font-size: 27px; margin-block: 4px; }
+  .iphone .age-card p { margin-block: 5px 9px; }
+  .iphone .age-card small { margin-top: 8px; }
+}

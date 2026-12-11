@@ -1,0 +1,48 @@
+.audio-modal{width:min(790px,94vw)!important}
+.audio-modal:not(.prologue-modal){background:radial-gradient(ellipse at 0 0,#9cb9df25,transparent 60%),linear-gradient(145deg,#243044f5,#111b2bf7);border:1px solid #edf5ff35;border-top-color:#f0f6ff60;border-radius:27px;--gold:#e9d2a1;--line:#edf4ff22;color:#f1f4f7}
+.audio-modal h2{font-size:40px!important;margin:12px 0 22px!important}
+.audio-modal .eyebrow{font-size:11px;letter-spacing:1.6px;color:#dfd5b9}
+.audio-modal .close-modal{width:35px;height:35px;border-radius:50%;border:1px solid #f0f5ff30;background:#dceaff0b;color:#e9f0f5}
+.audio-now{display:grid;grid-template-columns:54px 1fr auto;align-items:center;gap:15px;padding:17px 18px;border:1px solid #f0f5ff23;border-radius:19px;background:linear-gradient(135deg,#b5d2ff0f,#06101c22)}
+.audio-record{width:51px;height:51px;border:1px solid #d1e5ff35;border-radius:50%;display:grid;place-items:center;background:repeating-radial-gradient(circle,#ecf4ff04 0 1px,transparent 1px 5px),#0b132454;box-shadow:inset 0 1px 1px #fff2}
+.audio-record .ui-icon{width:21px;height:21px;color:#eed9ad}
+#audio-status{display:block;font-size:11px;color:#a9bbc9;line-height:1.6}
+#audio-now-title{font:400 25px/1.2 var(--serif);margin:3px 0;color:#f6f2e6}
+#audio-now-world{font-size:12px;color:#becbd5}
+.audio-power{padding:10px 15px;border:1px solid #ead7a85c;border-radius:24px;font-size:12px;line-height:1.4;background:linear-gradient(130deg,#e8d29e16,#cddcfa06);color:#f2dfb3;white-space:nowrap}
+.audio-power:hover{background:#e8d29e22;border-color:#f6e1af9e}
+.audio-mix{display:grid;grid-template-columns:repeat(3,1fr);gap:23px;margin:25px 1px 29px}
+.audio-slider{display:grid;grid-template-columns:1fr auto;gap:14px 8px;align-items:center;min-width:0}
+.audio-slider label{font-size:13px;color:#e1e8ee}.audio-slider output{font-size:11px;color:#aebecc;font-variant-numeric:tabular-nums}
+.audio-slider input{grid-column:1/-1;-webkit-appearance:none;appearance:none;width:100%;height:5px;border:0;border-radius:5px;padding:0;background:linear-gradient(90deg,#e8d5a8 var(--level,50%),#e0edff22 var(--level,50%));cursor:pointer;touch-action:pan-y;accent-color:#e8d5a8}
+.audio-slider input::-webkit-slider-thumb{-webkit-appearance:none;width:17px;height:17px;border-radius:50%;background:#f6f2e9;border:1px solid #eff6ff88;box-shadow:0 2px 7px #0007,inset 0 1px 0 #fff}
+.audio-slider input::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#f6f2e9;border:1px solid #eff6ff88;box-shadow:0 2px 7px #0007}
+.audio-slider input:focus-visible{outline:2px solid #f2dfb3;outline-offset:7px}
+.audio-themes-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.audio-themes-heading h3{font:400 23px var(--serif);color:#ede9dc}.audio-themes-heading>span{font-size:11px;color:#a5b8c7}
+.audio-themes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.audio-track{display:flex;align-items:center;gap:12px;text-align:left;padding:15px 14px;border:1px solid #e0edff25;border-radius:17px;background:#d4e4ff06;min-width:0}
+.audio-track:hover{background:#e0edff0e;border-color:#e7d9b167}.audio-track.is-playing{border-color:#e7d9b18c;background:linear-gradient(130deg,#e2c99313,#a5c2f30b);box-shadow:inset 0 1px 0 #fff1}
+.audio-track-copy{display:flex;flex-direction:column;gap:3px;min-width:0}
+.audio-track strong{font-size:13px;font-weight:400;color:#f0ead9}.audio-track-copy>span{font-size:12px;color:#b9c8d5}.audio-track small{font-size:10px;line-height:1.6;color:#95aabc;margin-top:4px}
+.track-play-label{font-size:10px;color:#c7b68f;margin-left:auto;align-self:flex-start;padding-top:1px}
+.audio-track-icon{display:flex;gap:2px;align-items:center;justify-content:center;width:23px;height:23px;flex-shrink:0;opacity:.55}
+.audio-track-icon i{width:2px;height:9px;border-radius:2px;background:#e8d5a8}.audio-track-icon i:nth-child(2){height:17px}.audio-track-icon i:nth-child(3){height:12px}.audio-track-icon i:nth-child(4){height:6px}
+.is-playing .audio-track-icon{opacity:1}.is-playing .audio-track-icon i{animation:music-meter 1.2s ease-in-out infinite alternate}.is-playing .audio-track-icon i:nth-child(2){animation-delay:-.35s}.is-playing .audio-track-icon i:nth-child(3){animation-delay:-.7s}.is-playing .audio-track-icon i:nth-child(4){animation-delay:-.2s}
+.audio-bottom{display:flex;gap:24px;align-items:flex-start;justify-content:space-between;border-top:1px solid #edf4ff20;padding-top:17px;margin-top:22px}
+.audio-bottom p{max-width:380px;font-size:12px;line-height:1.7;color:#acbecb}.audio-bottom>span{font-size:10px;line-height:1.9;color:#a0b4c3;text-align:right;flex-shrink:0}
+.audio-bottom a{color:#d7c79e;text-underline-offset:3px}.audio-bottom a:hover{text-decoration:underline}
+.game .game-nav .audio-menu-button.on .ui-icon{color:#f1dca7}
+@keyframes music-meter{from{transform:scaleY(.45)}to{transform:scaleY(1)}}
+@media(max-width:760px){
+ .audio-modal{max-width:100%;padding:26px 18px!important;width:100%!important;max-height:94svh;border-radius:23px}
+ .audio-modal h2{font-size:33px!important;margin-bottom:18px!important}
+ .audio-now{grid-template-columns:39px 1fr;gap:10px;padding:13px}.audio-record{width:37px;height:37px}.audio-record .ui-icon{width:17px;height:17px}
+ .audio-power{grid-column:1/-1;width:100%;font-size:13px;margin-top:5px}#audio-now-title{font-size:24px}
+ .audio-mix{gap:18px;margin:22px 0 25px;grid-template-columns:1fr}.audio-slider{gap:11px}.audio-slider label{font-size:14px}.audio-slider input{height:5px}
+ .audio-slider input::-webkit-slider-thumb{width:21px;height:21px}.audio-slider input::-moz-range-thumb{width:20px;height:20px}
+ .audio-themes-heading{display:block}.audio-themes-heading h3{font-size:23px;margin-bottom:7px}.audio-themes-heading>span{font-size:11px}
+ .audio-themes{grid-template-columns:1fr;gap:8px}.audio-track{padding:12px 13px}.audio-track-copy{gap:3px}.audio-track small{margin:0;font-size:10px}.audio-track strong{font-size:14px}
+ .audio-bottom{display:block;margin-top:18px;padding-top:15px}.audio-bottom p{font-size:12px}.audio-bottom>span{display:block;text-align:left;margin-top:12px;font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){.audio-track-icon i{animation:none!important}}

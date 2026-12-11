@@ -1,0 +1,23 @@
+#rift-ui[hidden]{display:none}
+.rift-open .game-header,.rift-open .location-heading,.rift-open .quest-tracker,.rift-open .game-footer,.rift-open .interact-wrap,.rift-open .mobile-jump,.rift-open .mobile-controls,.rift-open #world-marker,.rift-open #world-toast{visibility:hidden;pointer-events:none}
+.rift-open .game-vignette{opacity:.32}
+#rift-ui{position:absolute;z-index:21;inset:0;pointer-events:none;color:#ebdeee;font:13px var(--sans);background:linear-gradient(180deg,#0804248c,transparent 24%,transparent 77%,#090420ae)}
+.rift-header{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;padding:max(22px,env(safe-area-inset-top)) clamp(19px,4vw,60px) 0}
+.rift-title{display:flex;align-items:center;gap:16px;text-shadow:0 0 24px #df81ed60}
+.rift-title i{display:block;flex:none;width:8px;height:8px;border-radius:50%;background:#f3a8e7;box-shadow:0 0 14px #f35ed4,0 0 34px #ef57d3}
+.rift-title span{display:block;letter-spacing:.22em;text-transform:uppercase;font-size:9px;color:#ffb4ea}
+.rift-title strong{display:block;font:italic clamp(27px,3.2vw,49px)/1.14 var(--serif);margin-top:3px}
+.rift-actions{display:flex;gap:8px;pointer-events:auto}
+.rift-actions button,.rift-touch button{border:1px solid #efa7fa42;background:#1b1239a8;color:#f6e5f6;backdrop-filter:blur(10px);min-height:44px;border-radius:23px;padding:8px 14px}
+.rift-actions button:hover,.rift-touch button:active{border-color:#ffc6f5;background:#642d70a5}
+.rift-help{position:absolute;left:50%;bottom:max(24px,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;align-items:center;gap:12px;white-space:nowrap;text-shadow:0 2px 8px #120825;margin:0;color:#e7cbe6}
+.rift-help kbd{margin-right:5px;border-color:#eca8ed69;color:#fff1fb;font-size:9px}
+#rift-beacons{position:absolute;right:clamp(19px,4vw,60px);bottom:75px;color:#f9c2f4;letter-spacing:.16em;text-shadow:0 0 12px #e47ed0}
+.rift-glitch{display:none}
+.rift-open[data-rift="fall"] .rift-glitch{display:grid;position:absolute;inset:0;place-items:center;background:repeating-linear-gradient(0deg,#0a0715 0 3px,#1b1430 3px 4px);animation:rift-tuning .75s ease-out both;pointer-events:auto}
+.rift-glitch span{font:12px monospace;letter-spacing:.20em;color:#f6b5eb;text-shadow:-2px 0 #6eefff,2px 0 #fd43ac}
+.rift-open[data-rift="fall"] .rift-header,.rift-open[data-rift="fall"] .rift-help,.rift-open[data-rift="fall"] #rift-beacons,.rift-open[data-rift="fall"] .rift-touch{visibility:hidden}
+.rift-touch{display:none;pointer-events:auto}
+@keyframes rift-tuning{0%{opacity:0;transform:translateY(-4%)}15%{opacity:0}36%,85%,100%{opacity:1;transform:translateY(0)}49%{opacity:.84;transform:translateY(1%)}}
+@media(pointer:coarse),(max-width:700px){.rift-title{gap:8px}.rift-title span{font-size:8px}.rift-title strong{font-size:26px}.rift-actions button{font-size:10px;padding-inline:10px}.rift-help{display:none}.rift-touch{position:absolute;left:18px;right:18px;bottom:max(26px,env(safe-area-inset-bottom));display:flex;justify-content:space-between;align-items:flex-end}.rift-touch>div{display:grid;grid-template-columns:repeat(2,47px);gap:7px}.rift-touch button{width:47px;padding:0;font-size:18px;touch-action:none}#rift-beacons{bottom:130px;font-size:11px}}
+@media(prefers-reduced-motion:reduce){.rift-open[data-rift="fall"] .rift-glitch{animation:none}}
