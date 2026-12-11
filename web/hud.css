@@ -1,0 +1,173 @@
+/* Floating game controls: clear glass, quiet specular rims, realm-coloured light. */
+.ui-symbols{position:absolute;width:0;height:0;overflow:hidden;pointer-events:none}
+.ui-icon{display:block;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.game{--hud-ink:#f4f6fa;--hud-muted:#c4cdd5;--hud-line:#f0f5ff26;--glass-x:24%;--glass-y:0%;color:var(--hud-ink)}
+.game .glass,.in-game .modal:not(.prologue-modal){
+ background:radial-gradient(ellipse at var(--glass-x,24%) var(--glass-y,0%),#e9f4ff29,transparent 68%),linear-gradient(150deg,#bccadd1a,#18232e55 42%,#08111c85);
+ border:1px solid #edf5ff30;border-top-color:#f1f6ff68;border-bottom-color:#c0d7ed1e;
+ box-shadow:inset 0 1px 0 #ffffff2b,inset 0 -1px 0 #d7e8ff12,0 7px 28px #02081138,0 1px 4px #02081138;
+ -webkit-backdrop-filter:blur(20px) saturate(145%) brightness(1.14);backdrop-filter:blur(20px) saturate(145%) brightness(1.14);
+ color:var(--hud-ink,#f4f6fa);background-clip:padding-box;
+}
+.game button:focus-visible,.in-game .modal button:focus-visible{outline:2px solid #fff1b5;outline-offset:4px}
+.game .glass:hover{border-color:#f0f6ff69}
+.game-header{left:26px;right:26px;top:22px;height:56px;gap:14px;pointer-events:none}
+.game-header>*{pointer-events:auto}
+.game .brand.compact{width:50px;height:50px;padding:7px;border-radius:50%;gap:0;justify-content:center}
+.game .brand.compact img{width:34px;height:36px;filter:drop-shadow(0 2px 4px #0004)}
+.game .brand.compact>span{display:none}
+.game .game-nav{position:absolute;left:50%;top:0;transform:translateX(-50%);height:52px;display:flex;gap:3px;padding:5px;border-radius:30px}
+.game .game-nav button{padding:0 16px;height:40px;gap:9px;border-radius:24px;white-space:nowrap;font-size:14px;color:#f0f3f6}
+.game .game-nav button:hover{background:#edf5ff17;color:white}
+.game .game-nav .nav-label{font:400 14px var(--sans);color:inherit}
+.game .game-nav kbd{display:inline-grid;font-size:11px;opacity:.65;min-width:19px;height:20px;border:0;background:#ebf2ff13;border-radius:5px;margin-left:3px}
+.game .game-nav .ui-icon{width:19px;height:19px;color:#e3e8ed}
+.game-header-right{margin-left:auto;gap:10px;height:50px}
+.game .icon-button{width:45px;height:45px;display:grid;place-items:center;border-radius:50%}
+.game .icon-button.on{color:#f3df9d;border-color:#edda9f80}
+.game .reward-button{height:50px;grid-template-columns:24px 44px;gap:0 10px;padding:8px 16px;border-radius:28px;min-width:110px}
+.game .reward-button>.ui-icon{grid-row:span 2;color:#f3df9d;width:24px;height:24px}
+.game .reward-button>span{font-size:15px;line-height:1.15;letter-spacing:1px;white-space:nowrap}
+.game .reward-button small{font-size:9px;letter-spacing:1.4px;color:#d0d8df;line-height:1.4}
+.game .location-heading{left:30px;top:106px;max-width:310px;filter:drop-shadow(0 2px 6px #0008)}
+.game .location-heading .eyebrow{font-size:11px;letter-spacing:1.6px;color:#e6ce94;line-height:1.6}
+.game .location-heading h2{font-size:30px;line-height:1.03;max-width:310px;margin-top:5px;letter-spacing:-.25px;color:#f6f5ed}
+.game .quest-tracker{left:26px;top:192px;width:260px;max-height:calc(100svh - 430px);padding:19px 20px;border-radius:22px;scrollbar-width:thin;scrollbar-color:#d9e1eb40 transparent}
+.game .tracker-eyebrow{font-size:11px;letter-spacing:1.25px;line-height:1.5;color:#ddd5bd;margin-bottom:9px}
+.game .quest-tracker h3{font-size:26px;line-height:1.02;letter-spacing:-.2px;margin:0 0 13px;color:#fbf8ef}
+.game .quest-tracker p{font-size:14px;line-height:1.55;color:#d0d8dc;margin:0}
+.game .journey-missions{margin:14px 0 7px}
+.game .journey-missions li{font-size:14px;line-height:1.4;color:#e2e7ed;margin:10px 0;gap:10px;align-items:flex-start}
+.game .journey-missions li>span{color:#e8d49b;flex:0 0 12px}
+.game .journey-missions .collected{color:#9fb5af}.game .journey-missions .collected>span{color:#b3d1bf}
+.game .journey-missions .waiting{opacity:.58}
+.game .quest-tracker .tracker-link{font-size:13px;color:#eee0b8;line-height:1.4;padding:11px 0 0;margin-top:13px;border-top:1px solid #edf5ff20;min-height:32px}
+.game .quest-tracker .artifact-link{color:#c3ccd3;margin-top:14px;padding-top:12px}
+.game-footer{display:flex;left:26px;right:26px;bottom:24px;gap:20px;align-items:flex-end;z-index:3}
+.map-dock{position:relative;flex-shrink:0;width:176px;height:176px;pointer-events:auto}
+.game .journey-minimap{position:relative;top:auto;right:auto;display:block;width:176px;height:176px;padding:7px;border-radius:50%;overflow:hidden;isolation:isolate;transform:translateZ(0)}
+.game .journey-minimap canvas{width:100%;height:100%;display:block;border-radius:50%;opacity:.88;filter:saturate(.64) contrast(.91);border:1px solid #edf1ff18}
+.game .journey-minimap::after{content:'';position:absolute;inset:0;border-radius:inherit;background:linear-gradient(145deg,#f0f6ff15,transparent 45%,#02091810);box-shadow:inset 0 2px 2px #ffffff26,inset 0 -2px 6px #03101f4d;pointer-events:none}
+.game .journey-minimap>span{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);padding:4px 8px;display:flex;align-items:center;gap:6px;font-size:11px;line-height:1.2;letter-spacing:.4px;color:#e7eced;border-radius:10px;background:#0b172899;white-space:nowrap;z-index:1}
+.game .journey-minimap kbd{font-size:10px;min-width:15px;height:16px;border:0;color:#c8d0d6;background:#d4e6ff0a;border-radius:4px}
+.game .hud-toggle{position:absolute;right:-6px;bottom:-2px;width:39px;height:39px;display:grid;place-items:center;border-radius:50%;z-index:2;color:#e8eef4}
+.hud-toggle .ui-icon{width:19px;height:19px}
+.hud-toggle-label{position:absolute;left:47px;top:50%;transform:translateY(-50%) translateX(-4px);pointer-events:none;white-space:nowrap;background:#142130e8;border:1px solid #eff6ff30;border-radius:11px;padding:9px 12px;font-size:12px;opacity:0;visibility:hidden;transition:opacity .2s,transform .2s,visibility .2s;box-shadow:0 4px 20px #0004;display:flex;align-items:center;gap:10px}
+.hud-toggle:hover .hud-toggle-label,.hud-toggle:focus-visible .hud-toggle-label{opacity:1;visibility:visible;transform:translateY(-50%) translateX(0)}
+.hud-toggle-label kbd{font-size:11px;min-width:19px;height:20px}
+.game .control-help{position:absolute;left:50%;bottom:0;transform:translateX(-50%);display:flex;gap:17px;padding:11px 17px!important;border-radius:24px;background:linear-gradient(130deg,#a6bbd314,#0b16265e)!important;border-color:#edf5ff20;color:#c6ced6;white-space:nowrap}
+.game .control-help span{font-size:11px;gap:6px;line-height:1.4}
+.game .control-help kbd{font-size:10px;min-width:24px;height:21px;padding:0 5px;border:1px solid #f2f5ff2b;background:#e4edfc0a;border-radius:6px;color:#e6eaf0}
+.game .journal-link{display:flex;align-items:center;gap:8px;padding:12px 16px;border-radius:24px;margin-left:auto;font-size:12px;letter-spacing:.25px;line-height:1.4}
+.game .journal-link .ui-icon{width:17px;height:17px;color:#dbe4ec}
+.game .interact-wrap{bottom:92px;max-width:75vw}
+.game .interact{min-width:0;max-width:100%;padding:9px 18px 9px 9px;border-radius:25px;font-size:14px;gap:12px;color:#faf8ef}
+.game .interact>span:last-child{display:block;color:inherit;margin:0;overflow:hidden;text-overflow:ellipsis}
+.game .interact kbd{width:32px;height:32px;min-width:32px;border:1px solid #fff0b947;background:linear-gradient(135deg,#fff4bd26,#fff4bd07);border-radius:50%;font-size:14px;color:#fae9b5}
+.game .interact::before{border-radius:inherit;background:linear-gradient(90deg,#e7d8a8,#e4f2ff);opacity:.2}
+.game #interaction-hint{font-size:12px;line-height:1.4;color:#e8e4d5;min-height:0;margin-bottom:8px;letter-spacing:.2px}
+.game #interaction-hint:empty{display:none}
+.game .world-marker b{font-size:12px;padding:7px 12px;border-radius:16px;color:#faf8ef;border:1px solid #f3f7ff3d;background:linear-gradient(145deg,#91a8c026,#0a162bc4);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);font-weight:400;box-shadow:inset 0 1px 0 #fff2,0 5px 14px #0003}
+.game .world-marker span{font-size:22px;color:#f5e0a7;filter:drop-shadow(0 0 6px #ffe6a53b)}
+.game .world-toast{top:91px;padding:14px 22px;border-radius:22px;font-size:14px;color:#f1f4f5;max-width:min(620px,80vw)}
+.game .world-toast span{color:#f6dfa4}
+.game .game-vignette{opacity:.38}
+/* Map-only mode keeps an operable map and restore control; hidden controls leave the tab order. */
+.game [data-hud-optional]{transition:opacity .28s ease,transform .38s ease,visibility .28s}
+.game.hud-minimal [data-hud-optional]{opacity:0;visibility:hidden;pointer-events:none!important}
+.game.hud-minimal .location-heading,.game.hud-minimal .quest-tracker{transform:translateX(-12px)}
+.game.hud-minimal .game-header{transform:translateY(-8px)}
+.game.hud-minimal .control-help{transform:translateX(-50%) translateY(8px)}
+.game.hud-minimal .game-vignette{opacity:.19}
+.in-dialogue .game-footer{opacity:0;pointer-events:none!important;visibility:hidden}
+/* Inventory, journal and map are game overlays; their contents keep a calmer material. */
+.in-game .overlay:not(.prologue-overlay){background:#030a156b;-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)}
+.in-game .modal:not(.prologue-modal){border-radius:28px;padding:34px 36px;scrollbar-color:#d9e1eb40 transparent;background-color:#101d2dc9;--gold:#edd49a;--paper:#f3f5f8;--muted:#bcc9d0;--line:#edf4ff22;max-height:90svh}
+.in-game .modal:not(.prologue-modal) h2{font-size:42px;line-height:1.03;color:#f6f5ed}
+.in-game .modal:not(.prologue-modal) .eyebrow{font-size:11px;letter-spacing:1.6px;color:#e4d2a7;line-height:1.5}
+.in-game .modal:not(.prologue-modal) .intro{font-size:15px;line-height:1.65;color:#ccd6dd}
+.in-game .modal .close-modal{border-radius:50%;width:35px;height:35px;top:19px;right:19px;border:1px solid #f4f7ff30;background:#dceaff0c;color:#ecf2f7;line-height:1}
+.in-game .modal .button{border-radius:25px;min-height:46px;font-size:14px;padding:12px 20px;gap:20px}
+.in-game .modal .button.primary{background:linear-gradient(140deg,#f5e0b8,#c7af78);border-color:#ffefc894;color:#19222c;box-shadow:inset 0 1px 0 #fff6,0 4px 15px #02071024}
+.in-game .modal .button.secondary,.in-game .journal-row button{background:#eaf4ff0b;border:1px solid #ecf4ff27;border-radius:22px;color:#ede3c4}
+.in-game .modal .text-button{font-size:14px;color:#e4d6b0}
+.in-game .map-help,.in-game .map-legend,.in-game .map-note{font-size:13px;color:#ccd5dc;line-height:1.6}
+.in-game .realm-map-strip{gap:8px}
+.in-game .realm-map-strip button{border:1px solid #e1eaff26;background:#dceaff06;border-radius:15px;padding:9px 12px;color:#e9edf1}
+.in-game .realm-map-strip button.current{border-color:#e8d09882;background:#edd7aa12;box-shadow:inset 0 1px 0 #fff1}
+.in-game .realm-map-strip img{border-radius:6px}
+.in-game .realm-map-strip button>span{font-size:14px}.in-game .realm-map-strip small{font-size:10px;letter-spacing:.5px;color:#b9c7d0}
+.in-game .journey-map{border-radius:17px;border:1px solid #edf4ff35;box-shadow:inset 0 1px 0 #ffffff25;overflow:hidden}
+.in-game .map-goals button{font-size:14px;padding:12px 15px;border:1px solid #edf4ff22;border-radius:13px;background:#dceaff09;color:#e1e7ec}
+.in-game .map-goals button:hover{background:#e2edff13;border-color:#f1dfaa78;color:#fff0c8}
+.in-game .journal-row{padding:15px 0;gap:18px;margin:0}.in-game .journal-row img{border-radius:9px}
+.in-game .modal .journal-row p{font-size:14px;line-height:1.6;color:#c3ced6}
+.in-game .modal .journal-row button{font-size:13px;padding:10px 15px;white-space:nowrap}
+.in-game .artifact-card{border-radius:18px;background:#e3edff08;border-color:#edf5ff24}
+.in-game .modal .artifact-card p{font-size:14px;line-height:1.6;color:#c5d1da}
+.in-game .modal .artifact-card .eyebrow{font-size:10px;letter-spacing:1px}
+.in-game .passport{border-radius:18px;background:linear-gradient(130deg,#f4ecd7,#ddd9c9);box-shadow:0 7px 25px #030c1b25}
+.in-game .passport::before{border-radius:10px}.in-game .passport-note{font-size:14px;line-height:1.6;color:#c5d0d7}
+.in-game .progress-caption,.in-game .modal .modal-footer small{font-size:13px;line-height:1.6;color:#c5d0d7}
+.in-game .progress-track{height:4px;border-radius:5px;background:#dbe6fa14;overflow:hidden}
+.in-game .field-label{font-size:12px;color:#cbd6de;letter-spacing:1px}
+.in-game .reward-form input{background:#0713226b;border:1px solid #edf5ff36;border-radius:14px;min-height:48px;font-size:16px;color:#f5f5ef}
+.in-game .reward-form input::placeholder{color:#9baeba}
+.in-game .reward-note,.in-game .seal-celebration p{font-size:14px;line-height:1.7;color:#c5d0d7}
+.in-game .coupon{border-radius:18px}.in-game .coupon::after{border-radius:10px}
+.in-game .modal-footer p{color:#c5d0d7}
+.in-game .dialogue-leave{border:1px solid #e5efff28;border-radius:22px;padding:10px 16px;background:linear-gradient(135deg,#bed4ef14,#0713236e);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);font-size:13px;color:#e5edf2}
+.in-game .cinema-dialogue{border-radius:24px;background:linear-gradient(0deg,#061021c9,#101d2e5c 82%,transparent);padding:24px 32px 14px}
+.in-game .cinema-controls button{border:1px solid #e5d7ac66;border-radius:22px;padding:10px 17px;background:linear-gradient(135deg,#ead5a922,#f4edd305);color:#f4dfab;text-align:center;min-width:160px}
+.in-game .cinema-controls kbd{border-radius:7px;color:#d8e2eb;border-color:#dde6f62e}
+@media(max-width:1100px){.game .game-nav button{padding:0 13px}.game .control-help{gap:12px}.game .journal-link{display:none}.game .control-help span{font-size:10px}.game .control-help span:first-child{display:none}}
+@media(max-width:760px){
+ .game-header{left:14px;right:14px;top:max(14px,env(safe-area-inset-top));height:44px}
+ .game .brand.compact{width:42px;height:42px;padding:6px}.game .brand.compact img{width:29px;height:31px}
+ .game .game-nav{position:absolute;top:0;bottom:auto;left:50%;height:44px;padding:3px;gap:1px;z-index:4}
+ .game .game-nav button{width:42px;height:36px;padding:0;justify-content:center;gap:0}
+ .game .game-nav .nav-label,.game .game-nav kbd{display:none}.game .game-nav .ui-icon{width:19px;height:19px}
+ .game-header-right{gap:6px;height:42px}.game .icon-button{display:none}
+ .game .reward-button{min-width:64px;height:42px;grid-template-columns:17px 29px;gap:0 5px;padding:8px 10px;border-radius:24px}
+ .game .reward-button>.ui-icon{width:17px;height:19px}.game .reward-button>span{font-size:12px;letter-spacing:0}.game .reward-button small{font-size:7px;letter-spacing:.5px}
+ .game .location-heading{left:18px;top:85px;max-width:calc(100% - 164px)}
+ .game .location-heading .eyebrow{font-size:9px;line-height:1.7;letter-spacing:1px}.game .location-heading h2{font-size:27px;max-width:220px;line-height:1.05}
+ .game .quest-tracker{left:14px;top:166px;width:218px;max-width:calc(100% - 166px);max-height:min(250px,calc(100svh - 415px));padding:15px 16px;border-radius:20px}
+ .game .tracker-eyebrow{font-size:10px;letter-spacing:.8px;margin-bottom:8px}.game .quest-tracker h3{font-size:24px;margin-bottom:11px}
+ .game .quest-tracker p,.game .journey-missions li{font-size:13px;line-height:1.45}.game .quest-tracker .tracker-link{font-size:13px;margin-top:11px;padding-top:10px}
+ .game-footer{display:flex;left:14px;right:14px;bottom:max(18px,env(safe-area-inset-bottom));pointer-events:none}
+ .map-dock{position:fixed;right:16px;top:86px;width:122px;height:122px;pointer-events:auto}
+ .game .journey-minimap{position:relative;width:122px;height:122px;padding:5px}
+ .game .journey-minimap canvas{height:100%}.game .journey-minimap>span{font-size:9px;bottom:6px;padding:3px 6px;gap:4px}.game .journey-minimap kbd{font-size:9px;min-width:12px;height:13px}
+ .game .hud-toggle{width:44px;height:44px;right:-5px;bottom:-7px}.hud-toggle-label{left:auto;right:49px;font-size:11px}
+ .game .control-help,.game .journal-link{display:none}
+ .game .mobile-controls{left:16px;bottom:max(22px,env(safe-area-inset-bottom));display:block}
+ .game .mobile-controls button{width:46px;height:46px;margin:3px;border-radius:50%;font-size:19px}
+ .game .mobile-jump{display:grid;place-items:center;right:23px;bottom:80px;width:46px;height:46px;border-radius:50%;font-size:25px}
+ .game .interact-wrap{left:auto;right:18px;bottom:146px;transform:none;max-width:calc(100% - 36px)}
+ .game .interact{padding:8px 15px 8px 8px;font-size:13px;gap:9px}.game .interact kbd{width:29px;height:29px;min-width:29px;font-size:13px}
+ .game #interaction-hint{font-size:11px;line-height:1.4;max-width:210px;text-align:right}
+ .game .world-toast{top:224px;font-size:13px;padding:12px 16px;max-width:90vw;width:max-content;border-radius:18px}
+ .in-game .overlay:not(.prologue-overlay){padding:12px}
+ .in-game .modal:not(.prologue-modal){width:100%;max-height:94svh;padding:25px 18px;border-radius:23px}
+ .in-game .modal:not(.prologue-modal) h2{font-size:34px;padding-right:26px}.in-game .modal .close-modal{top:13px;right:13px;width:32px;height:32px}
+ .in-game .modal:not(.prologue-modal) .intro{font-size:14px;line-height:1.6}.in-game .map-heading h2{font-size:30px!important}
+ .in-game .map-help{font-size:12px}.in-game .realm-map-strip button{padding:8px;gap:8px}.in-game .realm-map-strip button>span{font-size:12px}.in-game .realm-map-strip small{font-size:9px}
+ .in-game .journey-map{height:34svh;border-radius:14px}.in-game .map-legend{font-size:11px;gap:10px}
+ .in-game .map-goals button{font-size:13px;padding:11px 12px}.in-game .modal .journal-row{grid-template-columns:38px 1fr;gap:12px}.in-game .modal .journal-row img{width:38px;height:50px}
+ .in-game .modal .journal-row p{font-size:13px}.in-game .journal-row button{grid-column:2;justify-self:start}.in-game .modal .button{font-size:14px!important}
+ .in-game .cinema-dialogue{padding:20px 19px 8px;border-radius:20px}.in-game .cinema-controls button{font-size:13px;padding:10px 14px;min-width:145px}.in-game .dialogue-leave{font-size:11px;padding:9px 12px}
+}
+@media(max-width:380px){.game .location-heading h2{font-size:24px}}
+@media(max-height:620px) and (min-width:761px){.game .location-heading{top:90px}.game .location-heading h2{font-size:25px}.game .quest-tracker{top:159px;max-height:calc(100svh - 335px);width:240px;padding:15px 18px}.map-dock,.game .journey-minimap{width:130px;height:130px}.game .control-help{display:none}.game-footer{bottom:17px}}
+@media(prefers-reduced-motion:reduce){.game [data-hud-optional],.game button,.hud-toggle-label{transition:none!important}.world-marker span{animation:none}}
+@media(prefers-reduced-transparency:reduce){.game .glass,.in-game .modal:not(.prologue-modal){background:#172434f5;-webkit-backdrop-filter:none;backdrop-filter:none}}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.game .glass,.in-game .modal:not(.prologue-modal){background-color:#152332ef}}
+
+/* A moving WebGL canvas would otherwise have to be sampled separately behind each control. */
+@media(pointer:coarse){
+ .game .glass,.game .world-marker b,.in-game .dialogue-leave{
+  background:radial-gradient(ellipse at 24% 0%,#b1c8e64a,transparent 73%),linear-gradient(150deg,#2c3b4cd6,#101b28e8);
+  -webkit-backdrop-filter:none;backdrop-filter:none;
+ }
+}
